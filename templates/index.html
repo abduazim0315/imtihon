@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h2>Uylar ro'yxati</h2>
+    <a href="{% url 'uy_qoshish'%}">Uy Qoshish</a>
+    <hr>
+
+    {% for uy in uylar %}
+     <div>
+         <h3>Nomi: {{uy.nomi}}</h3>
+         <p>Manzili: {{ uy.manzili}}</p>
+         <p>Xonalar soni: {{uy.xonalar_soni}}</p>
+         <p>Maydoni: {{ uy.maydoni}} kv.m</p>
+         <p>Narxi: {{ uy.narxi }}</p>
+
+         <a href="{% url 'uy_detail' pk=uy.pk %}">Batafsil</a>
+         <a href="{% url 'taxrirlash'  pk=uy.pk%}">Taxrirlash</a>
+         <a href="{% url 'ochirish'  pk=uy.pk %}">O'chirish</a>
+     </div>
+    {% empty %}
+        <p> Uylar Yo'q</p>
+    {% endfor %}
+
+</body>
+</html>

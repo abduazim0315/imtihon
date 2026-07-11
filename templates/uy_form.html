@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dokuments</title></head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Saqlash</button>
+        <a href="{% url 'home' %}">Orqaga</a>
+    </form>
+</body>
+</html>

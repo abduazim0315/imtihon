@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dokuments</title></head>
+<body>
+    <h2>E'lonni o'chirish</h2>
+    <p>Haqiqatdan ham <b>"{{ uy.nomi }}"</b> e'lonini o'chirmoqchimisiz?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Ha</button>
+        <a href="{% url 'home' %}">Yo'q</a>
+    </form>
+</body>
+</html>
